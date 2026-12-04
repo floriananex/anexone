@@ -1,0 +1,26 @@
+{
+  "name": "anex-one",
+  "version": "0.3.0",
+  "private": true,
+  "description": "ANEX ONE – Internal Social Media & Marketing Workspace. Seven brands. One team. One workspace.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning scripts/seed.js",
+    "remove-test-data": "node --disable-warning=ExperimentalWarning scripts/remove-test-data.js",
+    "backup": "node --disable-warning=ExperimentalWarning scripts/backup.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/*.test.js",
+    "build:demo-assets": "node scripts/build-demo-assets.js",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "wrangler deploy",
+    "cf:check": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "check:worker": "node --disable-warning=ExperimentalWarning scripts/check-worker.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

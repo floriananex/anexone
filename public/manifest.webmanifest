@@ -1,0 +1,14 @@
+{
+  "name": "ANEX ONE",
+  "short_name": "ANEX ONE",
+  "description": "Seven brands. One team. One workspace.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B1F5C",
+  "lang": "de",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

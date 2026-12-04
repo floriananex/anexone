@@ -1,0 +1,35 @@
+// Cloudflare-Konfiguration für ANEX ONE (kostenloser Workers-Tarif).
+// Enthält KEINE Zugangsdaten. Secrets (SETUP_TOKEN, PASSWORD_PEPPER) werden im Cloudflare-Dashboard gesetzt.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "anex-one",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+
+  // Statische Oberfläche aus public/ – /api/* geht immer zuerst an den Worker
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Datenbank: ein SQLite-basiertes Durable Object (im Free-Tarif enthalten, dauerhafte Speicherung)
+  "durable_objects": {
+    "bindings": [{ "name": "ANEX", "class_name": "AnexOneDO" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AnexOneDO"] }],
+
+  // Stündlich: Deadline-Erinnerungen, wiederkehrende Aufgaben, Papierkorb-Frist
+  "triggers": { "crons": ["0 * * * *"] },
+
+  // Nicht geheime Einstellungen (Secrets NICHT hier eintragen!)
+  "vars": {
+    "MAX_UPLOAD_MB": "10",
+    "SESSION_DAYS": "14",
+    "INVITE_DAYS": "7",
+    "TRASH_RETENTION_DAYS": "30"
+  },
+
+  "observability": { "enabled": true }
+}
